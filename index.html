@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eu no Controle | Gestão Financeira</title>
+
+<style>
+
+/* ===== RESET & BASE ===== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg-dark:#0a0c10;
+    --card-bg:#1e1f2a;
+    --surface:#2c2e3e;
+    --text-primary:#f0f3fa;
+    --text-secondary:#a0a5b8;
+    --accent-green:#10b981;
+    --accent-green-dark:#059669;
+    --accent-red:#ef4444;
+    --accent-red-dark:#dc2626;
+    --accent-blue:#3b82f6;
+    --accent-blue-dark:#2563eb;
+    --accent-gray:#6b7280;
+    --border-radius:1rem;
+    --transition:all .2s ease;
+}
+
+body{
+    background:var(--bg-dark);
+    font-family:Arial,sans-serif;
+    color:var(--text-primary);
+    overflow:hidden;
+}
+
+/* TELAS */
+
+.tela{
+    display:none;
+    width:100vw;
+    height:100vh;
+    position:absolute;
+    top:0;
+    left:0;
+    overflow-y:auto;
+}
+
+.tela.ativa{
+    display:flex;
+    flex-direction:column;
+}
+
+/* HOME */
+
+#home{
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),
+    url('https://experienced-harlequin-okcdahedvk.edgeone.app/file_00000000883871f582cba350b5ca710b.png');
+    background-size:cover;
+    background-position:center;
+    justify-content:flex-end;
+    align-items:center;
+    padding:30px 20px;
+}
+
+.home-box{
+    width:100%;
+    max-width:500px;
+    text-align:center;
+}
+
+.titulo{
+    font-size:3rem;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.data{
+    margin-top:15px;
+    background:rgba(0,0,0,.5);
+    padding:10px 16px;
+    border-radius:40px;
+    font-size:.9rem;
+}
+
+.alerta-home{
+    background:#ef4444;
+    padding:14px;
+    border-radius:30px;
+    margin-bottom:15px;
+    font-weight:bold;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.02);}
+    100%{transform:scale(1);}
+}
+
+/* BOTÕES */
+
+button{
+    width:100%;
+    border:none;
+    padding:15px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:bold;
+    transition:.2s;
+    color:white;
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+.btn-verde{
+    background:var(--accent-green);
+}
+
+.btn-vermelho{
+    background:var(--accent-red);
+}
+
+.btn-azul{
+    background:var(--accent-blue);
+}
+
+.btn-cinza{
+    background:#444;
+}
+
+.linha{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+/* PÁGINAS */
+
+.pagina{
+    background:#0f1117;
+    padding:20px;
+}
+
+.topo{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.topo h2{
+    font-size:2rem;
+}
+
+/* INPUTS */
+
+input{
+    width:100%;
+    padding:15px;
+    border-radius:25px;
+    border:none;
+    background:#1b1e28;
+    color:white;
+    margin-bottom:12px;
+    font-size:1rem;
+}
+
+input:focus{
+    outline:2px solid var(--accent-blue);
+}
+
+input[type=file]{
+    padding:10px;
+}
+
+/* LISTA */
+
+.lista{
+    margin-top:20px;
+}
+
+.card{
+    background:#1e1f2a;
+    border-radius:24px;
+    padding:18px;
+    margin-bottom:15px;
+}
+
+.data-card{
+    display:inline-block;
+    background:rgba(16,185,129,.15);
+    color:#10b981;
+    padding:5px 12px;
+    border-radius:20px;
+    margin-bottom:10px;
+    font-size:.8rem;
+    font-weight:bold;
+}
+
+.alerta{
+    background:rgba(239,68,68,.2);
+    border-left:4px solid #ef4444;
+    padding:10px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+/* DETAILS */
+
+details{
+    margin-top:10px;
+}
+
+summary{
+    cursor:pointer;
+    color:#60a5fa;
+    font-weight:bold;
+}
+
+/* PREVIEW */
+
+.preview{
+    width:100%;
+    border-radius:15px;
+    margin-top:10px;
+    cursor:pointer;
+}
+
+/* MODAL IMAGEM */
+
+#modalImagem{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.95);
+    z-index:9999;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+#modalImagem img{
+    max-width:100%;
+    max-height:100%;
+    border-radius:20px;
+}
+
+#fecharModal{
+    position:absolute;
+    top:20px;
+    right:20px;
+    background:#ef4444;
+    width:auto;
+    padding:12px 20px;
+}
+
+/* FECHAMENTO */
+
+#txtFechamento{
+    background:#151822;
+    padding:15px;
+    border-radius:20px;
+    white-space:pre-wrap;
+    margin-top:15px;
+}
+
+.total{
+    text-align:center;
+    font-size:2rem;
+    font-weight:bold;
+    margin:20px 0;
+    color:#10b981;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HOME -->
+
+<section id="home" class="tela ativa">
+    <div class="home-box">
+
+        <h1 class="titulo">
+            Eu no Controle
+        </h1>
+
+        <div id="alertasHome"></div>
+
+        <button class="btn-verde" onclick="abrirTela('contas')">
+            💼 Iniciar
+        </button>
+
+        <div class="data" id="data1"></div>
+
+    </div>
+</section>
+
+<!-- CONTAS -->
+
+<section id="contas" class="tela pagina">
+
+    <div class="topo">
+        <h2>💼 Contas</h2>
+        <div class="data" id="data2"></div>
+    </div>
+
+    <input type="text" id="nomeConta" placeholder="Nome da conta">
+
+    <input type="text"
+           id="valorConta"
+           placeholder="Valor R$"
+           oninput="formatarMoeda(this)">
+
+    <input type="date" id="vencimentoConta">
+
+    <button class="btn-verde" onclick="salvarConta()">
+        Salvar
+    </button>
+
+    <div class="linha">
+        <button class="btn-cinza" onclick="abrirTela('home')">
+            Voltar
+        </button>
+
+        <button class="btn-verde" onclick="abrirTela('pagos')">
+            💵 Pago
+        </button>
+
+        <button class="btn-azul" onclick="abrirFechamento()">
+            🔍 Fechamento
+        </button>
+    </div>
+
+    <div class="lista" id="listaContas"></div>
+
+</section>
+
+<!-- PAGOS -->
+
+<section id="pagos" class="tela pagina">
+
+    <div class="topo">
+        <h2>💵 Pago</h2>
+        <div class="data" id="data3"></div>
+    </div>
+
+    <button class="btn-cinza" onclick="abrirTela('contas')">
+        Voltar
+    </button>
+
+    <div class="lista" id="listaPagamentos"></div>
+
+</section>
+
+<!-- FECHAMENTO -->
+
+<section id="fechamento" class="tela pagina">
+
+    <div class="topo">
+        <h2>🔍 Fechamento do Mês</h2>
+    </div>
+
+    <button class="btn-cinza" onclick="abrirTela('contas')">
+        Voltar
+    </button>
+
+    <div class="total" id="totalMes"></div>
+
+    <div id="txtFechamento"></div>
+
+</section>
+
+<!-- MODAL IMAGEM -->
+
+<div id="modalImagem">
+    <button id="fecharModal" onclick="fecharImagem()">
+        Fechar
+    </button>
+
+    <img id="imagemGrande">
+</div>
+
+<script>
+
+/* DADOS */
+
+let contas = JSON.parse(localStorage.getItem('contas')) || [];
+let pagos = JSON.parse(localStorage.getItem('pagos')) || [];
+
+/* DATA */
+
+function atualizarData(){
+
+    const agora = new Date();
+
+    const texto = agora.toLocaleString('pt-BR',{
+        weekday:'long',
+        day:'2-digit',
+        month:'2-digit',
+        year:'numeric',
+        hour:'2-digit',
+        minute:'2-digit',
+        second:'2-digit'
+    });
+
+    document.getElementById('data1').innerHTML = texto;
+    document.getElementById('data2').innerHTML = texto;
+    document.getElementById('data3').innerHTML = texto;
+}
+
+setInterval(atualizarData,1000);
+atualizarData();
+
+/* TELAS */
+
+function abrirTela(id){
+
+    document.querySelectorAll('.tela')
+    .forEach(t => t.classList.remove('ativa'));
+
+    document.getElementById(id)
+    .classList.add('ativa');
+
+    renderizarContas();
+    renderizarPagamentos();
+    mostrarAlertas();
+}
+
+/* FORMATA MOEDA */
+
+function formatarMoeda(campo){
+
+    let valor = campo.value.replace(/\D/g,'');
+
+    valor = (valor/100).toFixed(2) + '';
+
+    valor = valor.replace('.',',');
+
+    valor = valor.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+
+    campo.value = valor;
+}
+
+/* CONVERTER VALOR */
+
+function converterValor(valor){
+
+    return parseFloat(
+        valor.replace(/\./g,'')
+             .replace(',','.')
+    );
+}
+
+/* ALERTA */
+
+function alertaVencimento(data){
+
+    const hoje = new Date();
+    hoje.setHours(0,0,0,0);
+
+    const venc = new Date(data+'T00:00:00');
+
+    const dias = Math.floor(
+        (venc-hoje)/(1000*60*60*24)
+    );
+
+    return dias <= 1;
+}
+
+/* SALVAR */
+
+function salvarConta(){
+
+    const nome = document.getElementById('nomeConta').value;
+    const valor = document.getElementById('valorConta').value;
+    const vencimento = document.getElementById('vencimentoConta').value;
+
+    if(!nome || !valor || !vencimento){
+        alert('Preencha todos os campos');
+        return;
+    }
+
+    contas.push({
+        nome,
+        valor,
+        vencimento
+    });
+
+    localStorage.setItem('contas',JSON.stringify(contas));
+
+    document.getElementById('nomeConta').value='';
+    document.getElementById('valorConta').value='';
+    document.getElementById('vencimentoConta').value='';
+
+    renderizarContas();
+    mostrarAlertas();
+}
+
+/* ALERTAS HOME */
+
+function mostrarAlertas(){
+
+    const area = document.getElementById('alertasHome');
+
+    area.innerHTML='';
+
+    contas.forEach(conta=>{
+
+        if(alertaVencimento(conta.vencimento)){
+
+            area.innerHTML += `
+            <div class="alerta-home">
+                ⚠️ ${conta.nome} vence em 1 dia ou hoje
+            </div>
+            `;
+        }
+    });
+}
+
+/* FORMATAR DATA */
+
+function formatarData(data){
+
+    const d = new Date(data+'T00:00:00');
+
+    return d.toLocaleDateString('pt-BR',{
+        weekday:'long',
+        day:'2-digit',
+        month:'2-digit',
+        year:'numeric'
+    });
+}
+
+/* CONTAS */
+
+function renderizarContas(){
+
+    const lista = document.getElementById('listaContas');
+
+    lista.innerHTML='';
+
+    contas.forEach((conta,index)=>{
+
+        lista.innerHTML += `
+        <div class="card">
+
+            <div class="data-card">
+                📅 ${formatarData(conta.vencimento)}
+            </div>
+
+            <details>
+
+                <summary>Abrir Conta</summary>
+
+                <br>
+
+                <p><b>Conta:</b> ${conta.nome}</p>
+
+                <p><b>Valor:</b> R$ ${conta.valor}</p>
+
+                <p><b>Vencimento:</b> ${formatarData(conta.vencimento)}</p>
+
+                ${
+                    alertaVencimento(conta.vencimento)
+                    ?
+                    `<div class="alerta">
+                        ⚠️ Conta vence em 1 dia ou hoje
+                    </div>`
+                    :
+                    ''
+                }
+
+                <button
+                class="btn-vermelho"
+                onclick="excluirConta(${index})">
+                    Excluir
+                </button>
+
+            </details>
+
+        </div>
+        `;
+    });
+}
+
+function excluirConta(index){
+
+    contas.splice(index,1);
+
+    localStorage.setItem('contas',JSON.stringify(contas));
+
+    renderizarContas();
+    mostrarAlertas();
+}
+
+/* PAGAMENTOS */
+
+function renderizarPagamentos(){
+
+    const lista = document.getElementById('listaPagamentos');
+
+    lista.innerHTML='';
+
+    contas.forEach((conta,index)=>{
+
+        lista.innerHTML += `
+        <div class="card">
+
+            <div class="data-card">
+                📅 ${formatarData(conta.vencimento)}
+            </div>
+
+            <p><b>${conta.nome}</b></p>
+
+            <p>R$ ${conta.valor}</p>
+
+            <input
+            type="file"
+            accept="image/*"
+            id="arquivo${index}"
+            onchange="mostrarPreview(event,${index})">
+
+            <div id="preview${index}"></div>
+
+            <button
+            class="btn-verde"
+            onclick="pagarConta(${index})">
+                💵 Pago
+            </button>
+
+        </div>
+        `;
+    });
+
+    if(pagos.length > 0){
+
+        lista.innerHTML += `
+        <h3 style="margin-top:20px;margin-bottom:15px;color:#aaa;">
+            📋 Histórico de Pagamentos
+        </h3>
+        `;
+
+        pagos.forEach((pago,idx)=>{
+
+            lista.innerHTML += `
+            <div class="card">
+
+                <div class="data-card">
+                    📅 ${pago.data}
+                </div>
+
+                <details>
+
+                    <summary>Abrir Pagamento</summary>
+
+                    <br>
+
+                    <p><b>Conta:</b> ${pago.nome}</p>
+
+                    <p><b>Valor:</b> R$ ${pago.valor}</p>
+
+                    <p><b>Pago em:</b> ${pago.data}</p>
+
+                    ${
+                        pago.comprovante
+                        ?
+                        `<img
+                        src="${pago.comprovante}"
+                        class="preview"
+                        onclick="abrirImagem('${pago.comprovante}')">`
+                        :
+                        ''
+                    }
+
+                    <div class="linha">
+
+                        <button
+                        class="btn-azul"
+                        onclick="editarPago(${idx})">
+                            Editar
+                        </button>
+
+                        <button
+                        class="btn-vermelho"
+                        onclick="excluirPago(${idx})">
+                            Excluir
+                        </button>
+
+                    </div>
+
+                </details>
+
+            </div>
+            `;
+        });
+    }
+}
+
+/* PREVIEW */
+
+function mostrarPreview(event,index){
+
+    const arquivo = event.target.files[0];
+
+    const area = document.getElementById('preview'+index);
+
+    area.innerHTML='';
+
+    if(!arquivo) return;
+
+    const leitor = new FileReader();
+
+    leitor.onload = function(e){
+
+        area.innerHTML = `
+        <img
+        src="${e.target.result}"
+        class="preview"
+        onclick="abrirImagem('${e.target.result}')">
+        `;
+    };
+
+    leitor.readAsDataURL(arquivo);
+}
+
+/* IMAGEM GRANDE */
+
+function abrirImagem(src){
+
+    document.getElementById('modalImagem').style.display='flex';
+
+    document.getElementById('imagemGrande').src = src;
+}
+
+function fecharImagem(){
+
+    document.getElementById('modalImagem').style.display='none';
+}
+
+/* PAGAR */
+
+function pagarConta(index){
+
+    const conta = contas[index];
+
+    const arquivo = document.getElementById('arquivo'+index);
+
+    let comprovante='';
+
+    if(arquivo.files.length > 0){
+
+        const leitor = new FileReader();
+
+        leitor.onload = function(e){
+
+            comprovante = e.target.result;
+
+            finalizarPagamento(index,comprovante);
+        };
+
+        leitor.readAsDataURL(arquivo.files[0]);
+
+    }else{
+
+        finalizarPagamento(index,'');
+    }
+}
+
+function finalizarPagamento(index,comprovante){
+
+    const conta = contas[index];
+
+    pagos.push({
+
+        nome:conta.nome,
+
+        valor:conta.valor,
+
+        data:new Date().toLocaleString('pt-BR',{
+
+            weekday:'long',
+            day:'2-digit',
+            month:'2-digit',
+            year:'numeric',
+            hour:'2-digit',
+            minute:'2-digit'
+
+        }),
+
+        comprovante:comprovante
+    });
+
+    contas.splice(index,1);
+
+    localStorage.setItem('contas',JSON.stringify(contas));
+    localStorage.setItem('pagos',JSON.stringify(pagos));
+
+    renderizarContas();
+    renderizarPagamentos();
+    mostrarAlertas();
+}
+
+/* EDITAR */
+
+function editarPago(index){
+
+    const novoNome = prompt(
+        'Editar nome',
+        pagos[index].nome
+    );
+
+    if(novoNome === null) return;
+
+    const novoValor = prompt(
+        'Editar valor',
+        pagos[index].valor
+    );
+
+    if(novoValor === null) return;
+
+    pagos[index].nome = novoNome;
+    pagos[index].valor = novoValor;
+
+    localStorage.setItem('pagos',JSON.stringify(pagos));
+
+    renderizarPagamentos();
+}
+
+/* EXCLUIR */
+
+function excluirPago(index){
+
+    pagos.splice(index,1);
+
+    localStorage.setItem('pagos',JSON.stringify(pagos));
+
+    renderizarPagamentos();
+}
+
+/* FECHAMENTO */
+
+function abrirFechamento(){
+
+    abrirTela('fechamento');
+
+    let total = 0;
+    let texto = '';
+
+    pagos.forEach(pago=>{
+
+        total += converterValor(pago.valor);
+
+        texto += `
+${pago.data}
+Conta: ${pago.nome}
+Valor: R$ ${pago.valor}
+----------------------------
+
+`;
+    });
+
+    document.getElementById('txtFechamento')
+    .innerText = texto;
+
+    document.getElementById('totalMes')
+    .innerText =
+    'TOTAL: R$ ' +
+    total.toLocaleString('pt-BR',{
+        minimumFractionDigits:2
+    });
+}
+
+/* INICIALIZAÇÃO */
+
+renderizarContas();
+renderizarPagamentos();
+mostrarAlertas();
+
+</script>
+
+</body>
+</html>
